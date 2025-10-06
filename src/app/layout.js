@@ -1,4 +1,5 @@
 import { Geist, Geist_Mono } from "next/font/google";
+import Link from "next/link";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -23,12 +24,12 @@ export default function RootLayout({ children }) {
         <div className="starfield" />
         <header className="border-b border-white/10 bg-black/20 backdrop-blur sticky top-0 z-10">
           <nav className="max-w-5xl mx-auto flex items-center justify-between p-4">
-            <a href="/" className="font-semibold tracking-wide">
+            <Link href="/" className="font-semibold tracking-wide">
               <span className="opacity-80">☄️</span> Catálogo Cósmico
-            </a>
+            </Link>
             <div className="flex items-center gap-4 text-sm">
-              <a href="/objects" className="hover:underline">Objetos</a>
-              <a href="/about" className="hover:underline">Sobre</a>
+              <Link href="/objects" className="hover:underline">Objetos</Link>
+              <Link href="/about" className="hover:underline">Sobre</Link>
             </div>
           </nav>
         </header>

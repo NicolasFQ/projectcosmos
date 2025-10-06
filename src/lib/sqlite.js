@@ -12,7 +12,6 @@ if (!dbInstance) {
   dbInstance.pragma("journal_mode = WAL");
 }
 
-// Ensure schema exists on every import (dev hot-reload safe)
 dbInstance.exec(`
   CREATE TABLE IF NOT EXISTS CelestialObject (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -24,7 +23,6 @@ dbInstance.exec(`
   )
 `);
 
-// Idempotent seed: ensure canonical entries exist without overwriting user data
 const seedData = [
   { name: "Mercúrio", type: "Planeta", distanceLy: 0.0000158, description: "Planeta mais interno do Sistema Solar." },
   { name: "Vênus", type: "Planeta", distanceLy: 0.000027, description: "Planeta mais quente do Sistema Solar." },
